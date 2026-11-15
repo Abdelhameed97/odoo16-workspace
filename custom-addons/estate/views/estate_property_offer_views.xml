@@ -38,18 +38,6 @@
         </field>
     </record>
 
-    <!-- search view -->
-    <!-- <record id="estate_property_offer_search_view" model="ir.ui.view">
-        <field name="name">Real Estate Property Offer Search View</field>
-        <field name="model">estate.property.offer</field>
-        <field name="arch" type="xml">
-            <search >
-                <field name="price" />
-                <field name="status" />
-            </search>
-        </field>
-    </record> -->
-
     <!-- action window -->
     <record id="estate_property_offer_action" model="ir.actions.act_window">
         <field name="name">Property Offer</field>

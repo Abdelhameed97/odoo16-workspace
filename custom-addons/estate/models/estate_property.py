@@ -6,6 +6,7 @@ from odoo.tools.float_utils import float_compare, float_is_zero
 class EstateProperty(models.Model):
     _name = 'estate.property'
     _description = 'Estate Property'
+    _order = 'id desc'
     
     name = fields.Char(required=True, string="Title")
     description = fields.Text(string="Description")
@@ -28,7 +29,7 @@ class EstateProperty(models.Model):
         ("south", "South"),
         ("east", "East"),
         ("west", "West")])    
-    active = fields.Boolean(default=False)
+    active = fields.Boolean(default=True)
 
     #New, Offer Received, Offer Accepted, Sold and Canceled. It must be required,
     state = fields.Selection([

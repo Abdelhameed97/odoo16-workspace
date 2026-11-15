@@ -30,21 +30,22 @@
             <form string="Properties">
                 <sheet>
                     <header>
-                        <button name="action_set_property_sold" type="object" string="Sold" title="Mark as sold" class="oe_highlight" />
-                        <button name="action_set_property_cancel" type="object" string="Cancel" title="Mark as Cancel"  class="secondary"/>
+                        <button name="action_set_property_sold" type="object" string="Sold" title="Mark as sold" class="oe_highlight" attrs="{'invisible': [('state', 'in', ('sold', 'canceled'))] }" />
+                        <button name="action_set_property_cancel" type="object" string="Cancel" title="Mark as Cancel"  class="secondary" attrs="{'invisible': [('state', 'in', ('sold', 'canceled'))] }"/>
+                        <field name="state" widget="statusbar" statusbar_visible="new,offer_received,offer_accepted,sold,canceled" />
                     </header>
                     <div>
                         <!-- <label for="name" class="oe_edit_only"/> -->
                         <h1>
                             <field name="name" class="w-100" placeholder="e.g. Property Name"/>
                         </h1>
-                        <field name="property_tag_ids" widget="many2many_tags" />
+                        <field name="property_tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}"/>
 
                     </div>
                     <group>
                         <group>
                             <field name="state" />
-                            <field name="property_type_id"/>                            
+                            <field name="property_type_id" options="{'no_create': True, 'no_create_edit': True}"/>                            
                             <field name="postcode" />
                             <field name="date_availability" />
                         </group>
@@ -62,24 +63,24 @@
                                     <field name="facades" />
                                     <field name="garage" />
                                     <field name="garden" />
-                                    <field name="garden_area" />
-                                    <field name="total_area" />
-                                    <field name="garden_orientation" />
-                                    <field name="active" />
+
+                                    <field name="garden_area" attrs="{'invisible': [('garden', '!=', True)] }" />
+                                    <field name="total_area" attrs="{'invisible': [('garden', '!=', True)] }" />
+                                    <field name="garden_orientation" attrs="{'invisible': [('garden', '!=', True)] }" />
                                 </group>
                             </page>
 
                             <page string="Offers">
                                 
-                                <field name="offer_ids">  
-                                    <tree>
+                                <field name="offer_ids" attrs="{'readonly': [ ('state', 'in', ['offer_accepted', 'sold', 'canceled']) ] }">  
+                                    <tree editable="bottom">
                                         <field name="price" />
                                         <field name="partner_id" />
                                         <field name="validity" />
                                         <field name="date_deadline" />
                                         <!-- <button name="action_set_done" string="Mark as Attending" states="open" type="object" icon="fa-level-down" attrs="{'invisible': [('status', '!=', False)]}"/> -->
-                                        <button name="action_accept" string="Accept" type="object" icon="fa-check" attrs="{'invisible': False}"/>
-                                        <button name="action_refuse" string="Refuse" type="object" icon="fa-times" attrs="{'invisible': False}"/>
+                                        <button name="action_accept" string="Accept" type="object" icon="fa-check" attrs="{'invisible': [('status', '!=', False)]}"/>
+                                        <button name="action_refuse" string="Refuse" type="object" icon="fa-times" attrs="{'invisible': [('status', '!=', False)]}"/>
                                         <field name="status" />
                                     </tree>
                                 </field>
