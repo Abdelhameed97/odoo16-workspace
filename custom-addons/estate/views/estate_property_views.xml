@@ -80,7 +80,7 @@
                                 <field name="offer_ids" attrs="{'readonly': [ ('state', 'in', ['offer_accepted', 'sold', 'canceled']) ] }">  
                                     <tree editable="bottom" 
                                           decoration-success="status == 'refused'"
-                                          decoration-danger = "status == 'danger'">
+                                          decoration-danger="status == 'danger'">
                                         <field name="price" />
                                         <field name="partner_id" />
                                         <field name="validity" />
