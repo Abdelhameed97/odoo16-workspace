@@ -123,7 +123,7 @@
 
                 <filter string="Available" name="state" domain="['|', ('state', '=', 'new'), ('state', '=', 'offer_received') ]" />
                 <filter string="Postcode" name="groupby_postcode" context="{'group_by': 'postcode'}" />
-                <filter string="Living Area" name="living_area" filter_domain="[('leaving_area', '>=', self)]"
+                <filter string="Living Area" name="living_area" filter_domain="[('living_area', '&gt;=', self)]"/>
             </search>
         </field>
     </record>
