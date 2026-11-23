@@ -73,3 +73,32 @@ class EstatePropertyOffer(models.Model):
         for rec in self:
             rec.status = 'refused'
         return True
+
+    @api.model
+    def create(self, vals):
+
+        # to get all keys and values of estate.property.offer
+        vals_list = vals if isinstance(vals, list) else [vals]
+
+        # loop on recordset
+        for val in vals_list:
+            property_id = val.get('property_id')
+            price = val.get('price', 0.0)
+
+        # get property by browse method
+        if property_id:
+            prop = self.env['estate.property'].browse(property_id)
+
+            # return list of offers based on condition is true if old offer price greater than new offer price
+            # if False existing_offers will be empty list
+            existing_offers = prop.offer_ids.filtered(lambda o: o.price >= price)
+
+            # if new offer is less than the old offers this UserError will show to user
+            if existing_offers:
+                raise UserError(f"The offer amount ({price}) must be higher than existing offers on property {prop.name}")
+
+            #chang state to offer received if offer is created.
+            if prop.state == 'new':
+                prop.state = 'offer_received'
+
+        return super().create(vals)
