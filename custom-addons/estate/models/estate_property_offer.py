@@ -18,6 +18,9 @@ class EstatePropertyOffer(models.Model):
 
     validity = fields.Integer(string="Validity (days)")
     date_deadline = fields.Date(compute="_compute_date_deadline", inverse="_inverse_date_deadline", string="Deadline")
+    # property_type_id = fields.Many2one('estate.property.offer', string="Property Type")
+
+    property_type_id = fields.Many2one(related="property_id.property_type_id", string="Property Type", store=True)
 
     _sql_constraints = [
         ('check_offer_price', 'CHECK(price >= 0)', 'The offer price of property must be positive.'),
