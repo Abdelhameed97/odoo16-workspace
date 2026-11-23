@@ -113,8 +113,9 @@
         <field name="name">estate_property.view.kanban</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <kanban>
+            <kanban default_group_by="property_type_id" records_draggable="0" groups_draggable="0">
                 <field name="state"/>
+                <field name="property_type_id" />
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
