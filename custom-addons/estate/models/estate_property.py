@@ -114,3 +114,10 @@ class EstateProperty(models.Model):
             else:
                 rec.state = 'canceled'
         return True
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_new_or_canceled(self):
+        # Pre-unlink logic
+        for rec in self:
+            if rec.state not in ('new', 'canceled'):
+                raise UserError(f"You can't delete the proberty, because its state is {rec.state}.")
