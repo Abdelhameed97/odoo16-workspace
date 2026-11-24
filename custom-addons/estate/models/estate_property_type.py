@@ -21,3 +21,13 @@ class EstatePropertyType(models.Model):
     _sql_constraints = [
         ('unique_property_type', 'UNIQUE(name)', 'The property type name must be unique!')
     ]
+
+    def action_open_offers(self):
+        self.ensure_one()
+        return {
+            "name": "Property Offers",
+            "type": "ir.actions.act_window",
+            "res_model": "estate.property.offer",
+            "view_mode": "tree,form",
+            "domain": [("property_type_id", "=", self.id)],
+        }
