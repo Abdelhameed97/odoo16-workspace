@@ -19,6 +19,7 @@
     ],
     'demo': [
         'demo/estate_demo.xml',
+        'demo/estate_property_type_demo.xml',
     ],
     'assets': {
         
