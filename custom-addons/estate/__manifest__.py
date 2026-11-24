@@ -17,6 +17,9 @@
         'views/res_users_inherit_views.xml',
         'views/estate_menus.xml',
     ],
+    'demo': [
+        'demo/estate_demo.xml',
+    ],
     'assets': {
         
     },
